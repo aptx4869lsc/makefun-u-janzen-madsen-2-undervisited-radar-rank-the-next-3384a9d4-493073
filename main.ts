@@ -20,5 +20,13 @@ function writeOutput(text: string): void {
   writeFileSync(join(OUTPUT_DIR, 'output.txt'), text, 'utf8');
 }
 
-const input = readInput();
-writeOutput(LINE + '\n');
+function main(): void {
+  const input = readInput();
+  if (input.length > 0) {
+    writeOutput(input.trimEnd() + '\n');
+    return;
+  }
+  writeOutput(LINE + '\n');
+}
+
+main();
