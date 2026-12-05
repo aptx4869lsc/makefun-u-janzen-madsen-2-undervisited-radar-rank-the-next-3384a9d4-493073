@@ -17,10 +17,9 @@ function readInput(): string {
 
 function main(): void {
   const input = readInput();
-  const text = input.trim() ? input : 'Undervisited Radar';
-  const payload = JSON.stringify({ line: LINE, source: text });
+  const output = input ? input : LINE;
   mkdirSync(OUTPUT_DIR, { recursive: true });
-  writeFileSync(join(OUTPUT_DIR, 'result.json'), payload, 'utf8');
+  writeFileSync(join(OUTPUT_DIR, 'output.txt'), output + '\n', 'utf8');
 }
 
 main();
