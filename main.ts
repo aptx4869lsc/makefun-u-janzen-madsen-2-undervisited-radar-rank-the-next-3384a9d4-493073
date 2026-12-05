@@ -5,7 +5,7 @@ const INPUT_DIR = process.env.MAKEFUN_INPUT_DIR || '/input';
 const OUTPUT_DIR = '/output';
 
 const LINE =
-  'Your grandma\'s secret ingredient was MSG — your version \'never tastes the same\' because you season yours with nostalgia instead of salt.';
+  'You call it a "breakout" because you played it once and the algorithm mistook your pity play for genius.';
 
 function readInput(): string {
   try {
@@ -15,10 +15,10 @@ function readInput(): string {
   }
 }
 
-function main(): void {
-  const _ignored = readInput();
+function writeOutput(text: string): void {
   mkdirSync(OUTPUT_DIR, { recursive: true });
-  writeFileSync(join(OUTPUT_DIR, 'line.txt'), LINE + '\n');
+  writeFileSync(join(OUTPUT_DIR, 'output.txt'), text, 'utf8');
 }
 
-main();
+const input = readInput();
+writeOutput(LINE + '\n');
